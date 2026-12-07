@@ -39,7 +39,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .fw{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .fw span{position:absolute;bottom:-60px;font:700 2.2rem var(--ar);color:var(--gold);opacity:0;animation:fl 20s linear infinite}
 @keyframes fl{10%{opacity:.2}90%{opacity:.2}to{transform:translateY(-115vh) rotate(8deg);opacity:0}}
-.lang{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);inset-inline-end:12px;z-index:80;display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.lang{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;left:auto;z-index:80;display:flex;flex-direction:row;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;direction:ltr;unicode-bidi:isolate}
 .lang button{border:0;background:none;color:var(--ink);font:600 14px var(--serif);padding:6px 12px;border-radius:999px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--gold);color:#fff}
 /* curtains */
@@ -201,6 +201,14 @@ h2{animation:glow 3.5s ease-in-out infinite}
 .show.rv,.show.rl,.show.rr{opacity:1;transform:none}
 .foot{padding-bottom:36px}.foot em{color:var(--olive);font-weight:600;font-size:1.3rem}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.arch>*,.rv,.rl,.rr,.fam p{opacity:1;transform:none}.sch .line{transform:none}.fw,.tw{display:none}}
+
+/* scroll hint */
+.swipe-hint{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:4px;color:#6b3f17;font:600 .9rem/1.2 var(--serif);letter-spacing:.04em;text-shadow:0 1px 0 rgba(255,240,200,.7);pointer-events:none;transition:opacity .5s ease, transform .5s ease}
+.swipe-hint .arr{width:18px;height:18px;border-right:2px solid #7a4a20;border-bottom:2px solid #7a4a20;transform:rotate(45deg);animation:swb 1.6s ease-in-out infinite;margin-top:2px}
+@keyframes swb{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.45}50%{transform:rotate(45deg) translate(4px,4px);opacity:1}}
+.swipe-hint.hide{opacity:0;transform:translateX(-50%) translateY(10px)}
+.gate.open .swipe-hint,.gate.gone .swipe-hint{opacity:0;transform:translateX(-50%) translateY(10px)}
+@media (prefers-reduced-motion:reduce){.swipe-hint .arr{animation:none}}
 </style>
 </head>
 <body class="locked">
@@ -212,13 +220,14 @@ h2{animation:glow 3.5s ease-in-out infinite}
 
 <div class="gate" id="gate">
  <div class="cur l"></div><div class="cur r"></div><div class="val"></div>
- <div class="seal"><div class="bsm">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div><div class="medal"><span class="mon" dir="ltr">S<small>&amp;</small>M</span></div><button class="go" id="go"><span data-i="tap">Tap to open</span></button></div>
+ <div class="seal"><div class="bsm">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="medal"><span class="mon" dir="ltr">S<small>&amp;</small>M</span></div><button class="go" id="go"><span data-i="tap">Tap to open</span></button></div>
+ <div class="swipe-hint" id="swipeHint" aria-hidden="true"><span data-i="swipe">Swipe Up to Explore</span><span class="arr"></span></div>
 </div>
 
 <header class="hero">
  <div class="arch">
   <svg class="ln a"><use href="#lt"/></svg><svg class="ln b"><use href="#lt"/></svg>
-  <div class="bd">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+  <div class="bd">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
   <div class="sub" data-i="opener"></div>
   <div class="rule"></div>
   <div><strong data-i="host"></strong><br><small data-i="hostSub"></small></div>
@@ -304,9 +313,9 @@ h2{animation:glow 3.5s ease-in-out infinite}
 
 <script>
 var T={
-en:{tp:"Tap the date to celebrate",wd:"Wednesday",mn:"December 2026",sd:"Save the date",scr:"Scratch to reveal a dua for the couple",sh:"Scratch here",bl:"Tap for a blessing",duaT:"Blessings for the couple",mo:"Dec",tap:"Tap to open",opener:"In the name of Allah, the most Beneficent, the most Merciful",host:"Mrs. Ishrathunnisa",hostSub:"W/o. Late Janab Rahmathulla Saheb, Kolar",invite:"Cordially invite you to the Valima Reception of our son",groom:"Sahqib Mohammed",with:"with",bride:"Dr. Misba Saher",ish:"In Sha Allah,",date:"Wednesday, 23 December 2026",cdTitle:"Counting down to the Valima",u1:"Days",u2:"Hours",u3:"Minutes",u4:"Seconds",evTitle:"Valima Reception",lDate:"Date",lTime:"Dinner",time:"7:00 PM onwards",lPlace:"Venue",venue:"The Golden Palace",addr:"NH-75, Bangalore–Chennai Highway Road, Kondarajanahalli, Kolar – 563101",dir:"Get directions",open:"Open in Google Maps",stTitle:"Our story",story:"Two families, one prayer: that Allah fills this union with goodness and barakah. Your duas and presence mean the world to us.",fmTitle:"Our families",gSide:"Groom's family",bSide:"Bride's family",scTitle:"Schedule",s1t:"Nikah",s1d:"Monday, 21 December · 12:15 PM",s1p:"Masjid e Umar Farooq, Kolar",s2t:"Valima Reception",s2d:"Wednesday, 23 December · 7:00 PM onwards",s2p:"The Golden Palace, Kolar",ctTitle:"Contact us",c1:"Groom's Contact Details",c2:"Bride's Contact Details",fromL:"With best compliments from",fromR:"Relatives & Friends"},
-ur:{tp:"جشن کے لیے تاریخ پر ٹیپ کریں",wd:"بدھ",mn:"دسمبر 2026",sd:"تاریخ یاد رکھیں",scr:"جوڑے کے لیے دعا دیکھنے کے لیے کھرچیں",sh:"یہاں کھرچیں",bl:"دعا کے لیے ٹیپ کریں",duaT:"جوڑے کے لیے دعائیں",mo:"دسمبر",tap:"کھولنے کے لیے ٹیپ کریں",opener:"اللہ کے نام سے جو بڑا مہربان نہایت رحم والا ہے",host:"محترمہ عشرت النساء",hostSub:"زوجہ مرحوم جناب رحمت اللہ صاحب، کولار",invite:"آپ کو اپنے فرزند کی دعوتِ ولیمہ میں شرکت کی پُرخلوص دعوت دیتی ہیں",groom:"ثاقب محمد",with:"اور",bride:"ڈاکٹر مصباح سحر",ish:"ان شاء اللہ،",date:"بروز بدھ، 23 دسمبر 2026",cdTitle:"ولیمہ میں باقی وقت",u1:"دن",u2:"گھنٹے",u3:"منٹ",u4:"سیکنڈ",evTitle:"دعوتِ ولیمہ",lDate:"تاریخ",lTime:"کھانا",time:"شام 7:00 بجے سے",lPlace:"مقام",venue:"دی گولڈن پیلس",addr:"این ایچ-75، بنگلور–چنئی ہائی وے روڈ، کونڈراجنہلی، کولار – 563101",dir:"راستہ دیکھیں",open:"گوگل میپس میں کھولیں",stTitle:"ہماری کہانی",story:"دو خاندان، ایک دعا: اللہ اس رشتے کو خیر و برکت سے بھر دے۔ آپ کی دعائیں اور شرکت ہمارے لیے بے حد قیمتی ہیں۔",fmTitle:"ہمارے خاندان",gSide:"دولہا کا خاندان",bSide:"دلہن کا خاندان",scTitle:"پروگرام",s1t:"نکاح",s1d:"پیر، 21 دسمبر · دوپہر 12:15",s1p:"مسجد عمر فاروق، کولار",s2t:"دعوتِ ولیمہ",s2d:"بدھ، 23 دسمبر · شام 7:00 بجے سے",s2p:"دی گولڈن پیلس، کولار",ctTitle:"رابطہ کریں",c1:"دولہا کی رابطہ تفصیلات",c2:"دلہن کی رابطہ تفصیلات",fromL:"بمع تہنیت",fromR:"رشتہ دار و احباب"},
-kn:{tp:"ಸಂಭ್ರಮಿಸಲು ದಿನಾಂಕವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ",wd:"ಬುಧವಾರ",mn:"ಡಿಸೆಂಬರ್ 2026",sd:"ದಿನಾಂಕ ನೆನಪಿಡಿ",scr:"ದಂಪತಿಗಾಗಿ ದುಆ ಕಾಣಲು ಉಜ್ಜಿ",sh:"ಇಲ್ಲಿ ಉಜ್ಜಿ",bl:"ದುಆಗಾಗಿ ಟ್ಯಾಪ್ ಮಾಡಿ",duaT:"ದಂಪತಿಗಾಗಿ ದುಆ",mo:"ಡಿಸೆಂ",tap:"ತೆರೆಯಲು ಟ್ಯಾಪ್ ಮಾಡಿ",opener:"ಅತಿ ದಯಾಳು, ಕರುಣಾಮಯಿ ಅಲ್ಲಾಹನ ನಾಮದಲ್ಲಿ",host:"ಶ್ರೀಮತಿ ಇಶ್ರತುನ್ನಿಸಾ",hostSub:"ದಿ. ಜನಾಬ್ ರಹ್ಮತುಲ್ಲಾ ಸಾಹೇಬರ ಪತ್ನಿ, ಕೋಲಾರ",invite:"ನಮ್ಮ ಪುತ್ರನ ವಲೀಮಾ ಆರತಕ್ಷತೆಗೆ ತಮ್ಮನ್ನು ಆತ್ಮೀಯವಾಗಿ ಆಹ್ವಾನಿಸುತ್ತೇವೆ",groom:"ಸಾಖಿಬ್ ಮೊಹಮ್ಮದ್",with:"ಮತ್ತು",bride:"ಡಾ. ಮಿಸ್ಬಾ ಸಹರ್",ish:"ಇನ್ ಷಾ ಅಲ್ಲಾಹ್,",date:"ಬುಧವಾರ, 23 ಡಿಸೆಂಬರ್ 2026",cdTitle:"ವಲೀಮಾಕ್ಕೆ ಉಳಿದ ಸಮಯ",u1:"ದಿನ",u2:"ಗಂಟೆ",u3:"ನಿಮಿಷ",u4:"ಸೆಕೆಂಡ್",evTitle:"ವಲೀಮಾ ಆರತಕ್ಷತೆ",lDate:"ದಿನಾಂಕ",lTime:"ಭೋಜನ",time:"ಸಂಜೆ 7:00 ರಿಂದ",lPlace:"ಸ್ಥಳ",venue:"ದಿ ಗೋಲ್ಡನ್ ಪ್ಯಾಲೇಸ್",addr:"NH-75, ಬೆಂಗಳೂರು–ಚೆನ್ನೈ ಹೆದ್ದಾರಿ, ಕೊಂಡರಾಜನಹಳ್ಳಿ, ಕೋಲಾರ – 563101",dir:"ದಾರಿ ತೋರಿಸಿ",open:"ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ",stTitle:"ನಮ್ಮ ಕಥೆ",story:"ಎರಡು ಕುಟುಂಬಗಳು, ಒಂದೇ ಪ್ರಾರ್ಥನೆ: ಅಲ್ಲಾಹನು ಈ ಸಂಬಂಧವನ್ನು ಒಳಿತು ಮತ್ತು ಬರಕತ್ತಿನಿಂದ ತುಂಬಲಿ. ನಿಮ್ಮ ದುಆ ಮತ್ತು ಉಪಸ್ಥಿತಿ ನಮಗೆ ಅತ್ಯಮೂಲ್ಯ.",fmTitle:"ನಮ್ಮ ಕುಟುಂಬಗಳು",gSide:"ವರನ ಕುಟುಂಬ",bSide:"ವಧುವಿನ ಕುಟುಂಬ",scTitle:"ಕಾರ್ಯಕ್ರಮ ವೇಳಾಪಟ್ಟಿ",s1t:"ನಿಕಾಹ್",s1d:"ಸೋಮವಾರ, 21 ಡಿಸೆಂಬರ್ · ಮಧ್ಯಾಹ್ನ 12:15",s1p:"ಮಸ್ಜಿದ್-ಎ-ಉಮರ್ ಫಾರೂಕ್, ಕೋಲಾರ",s2t:"ವಲೀಮಾ ಆರತಕ್ಷತೆ",s2d:"ಬುಧವಾರ, 23 ಡಿಸೆಂಬರ್ · ಸಂಜೆ 7:00 ರಿಂದ",s2p:"ದಿ ಗೋಲ್ಡನ್ ಪ್ಯಾಲೇಸ್, ಕೋಲಾರ",ctTitle:"ಸಂಪರ್ಕಿಸಿ",c1:"ವರನ ಸಂಪರ್ಕ ವಿವರಗಳು",c2:"ವಧುವಿನ ಸಂಪರ್ಕ ವಿವರಗಳು",fromL:"ಶುಭಾಶಯಗಳೊಂದಿಗೆ",fromR:"ಬಂಧುಗಳು ಮತ್ತು ಸ್ನೇಹಿತರು"}
+en:{tp:"Tap the date to celebrate",wd:"Wednesday",mn:"December 2026",sd:"Save the date",scr:"Scratch to reveal a dua for the couple",sh:"Scratch here",bl:"Tap for a blessing",duaT:"Blessings for the couple",mo:"Dec",tap:"Tap to open",swipe:"Swipe Up to Explore",opener:"In the name of Allah, the most Beneficent, the most Merciful",host:"Mrs. Ishrathunnisa",hostSub:"W/o. Late Janab Rahmathulla Saheb, Kolar",invite:"Cordially invite you to the Valima Reception of our son",groom:"Sahqib Mohammed",with:"with",bride:"Dr. Misba Saher",ish:"In Sha Allah,",date:"Wednesday, 23 December 2026",cdTitle:"Counting down to the Valima",u1:"Days",u2:"Hours",u3:"Minutes",u4:"Seconds",evTitle:"Valima Reception",lDate:"Date",lTime:"Dinner",time:"7:00 PM onwards",lPlace:"Venue",venue:"The Golden Palace",addr:"NH-75, Bangalore–Chennai Highway Road, Kondarajanahalli, Kolar – 563101",dir:"Get directions",open:"Open in Google Maps",stTitle:"Our story",story:"Two families, one prayer: that Allah fills this union with goodness and barakah. Your duas and presence mean the world to us.",fmTitle:"Our families",gSide:"Groom's family",bSide:"Bride's family",scTitle:"Schedule",s1t:"Nikah",s1d:"Monday, 21 December · 12:15 PM",s1p:"Masjid e Umar Farooq, Kolar",s2t:"Valima Reception",s2d:"Wednesday, 23 December · 7:00 PM onwards",s2p:"The Golden Palace, Kolar",ctTitle:"Contact us",c1:"Groom's Contact Details",c2:"Bride's Contact Details",fromL:"With best compliments from",fromR:"Relatives & Friends"},
+ur:{tp:"جشن کے لیے تاریخ پر ٹیپ کریں",wd:"بدھ",mn:"دسمبر 2026",sd:"تاریخ یاد رکھیں",scr:"جوڑے کے لیے دعا دیکھنے کے لیے کھرچیں",sh:"یہاں کھرچیں",bl:"دعا کے لیے ٹیپ کریں",duaT:"جوڑے کے لیے دعائیں",mo:"دسمبر",tap:"کھولنے کے لیے ٹیپ کریں",swipe:"مزید دیکھنے کے لیے اوپر سوائپ کریں",opener:"اللہ کے نام سے جو بڑا مہربان نہایت رحم والا ہے",host:"محترمہ عشرت النساء",hostSub:"زوجہ مرحوم جناب رحمت اللہ صاحب، کولار",invite:"آپ کو اپنے فرزند کی دعوتِ ولیمہ میں شرکت کی پُرخلوص دعوت دیتی ہیں",groom:"ثاقب محمد",with:"اور",bride:"ڈاکٹر مصباح سحر",ish:"ان شاء اللہ،",date:"بروز بدھ، 23 دسمبر 2026",cdTitle:"ولیمہ میں باقی وقت",u1:"دن",u2:"گھنٹے",u3:"منٹ",u4:"سیکنڈ",evTitle:"دعوتِ ولیمہ",lDate:"تاریخ",lTime:"کھانا",time:"شام 7:00 بجے سے",lPlace:"مقام",venue:"دی گولڈن پیلس",addr:"این ایچ-75، بنگلور–چنئی ہائی وے روڈ، کونڈراجنہلی، کولار – 563101",dir:"راستہ دیکھیں",open:"گوگل میپس میں کھولیں",stTitle:"ہماری کہانی",story:"دو خاندان، ایک دعا: اللہ اس رشتے کو خیر و برکت سے بھر دے۔ آپ کی دعائیں اور شرکت ہمارے لیے بے حد قیمتی ہیں۔",fmTitle:"ہمارے خاندان",gSide:"دولہا کا خاندان",bSide:"دلہن کا خاندان",scTitle:"پروگرام",s1t:"نکاح",s1d:"پیر، 21 دسمبر · دوپہر 12:15",s1p:"مسجد عمر فاروق، کولار",s2t:"دعوتِ ولیمہ",s2d:"بدھ، 23 دسمبر · شام 7:00 بجے سے",s2p:"دی گولڈن پیلس، کولار",ctTitle:"رابطہ کریں",c1:"دولہا کی رابطہ تفصیلات",c2:"دلہن کی رابطہ تفصیلات",fromL:"بمع تہنیت",fromR:"رشتہ دار و احباب"},
+kn:{tp:"ಸಂಭ್ರಮಿಸಲು ದಿನಾಂಕವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ",wd:"ಬುಧವಾರ",mn:"ಡಿಸೆಂಬರ್ 2026",sd:"ದಿನಾಂಕ ನೆನಪಿಡಿ",scr:"ದಂಪತಿಗಾಗಿ ದುಆ ಕಾಣಲು ಉಜ್ಜಿ",sh:"ಇಲ್ಲಿ ಉಜ್ಜಿ",bl:"ದುಆಗಾಗಿ ಟ್ಯಾಪ್ ಮಾಡಿ",duaT:"ದಂಪತಿಗಾಗಿ ದುಆ",mo:"ಡಿಸೆಂ",tap:"ತೆರೆಯಲು ಟ್ಯಾಪ್ ಮಾಡಿ",swipe:"ಇನ್ನಷ್ಟು ನೋಡಲು ಮೇಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ",opener:"ಅತಿ ದಯಾಳು, ಕರುಣಾಮಯಿ ಅಲ್ಲಾಹನ ನಾಮದಲ್ಲಿ",host:"ಶ್ರೀಮತಿ ಇಶ್ರತುನ್ನಿಸಾ",hostSub:"ದಿ. ಜನಾಬ್ ರಹ್ಮತುಲ್ಲಾ ಸಾಹೇಬರ ಪತ್ನಿ, ಕೋಲಾರ",invite:"ನಮ್ಮ ಪುತ್ರನ ವಲೀಮಾ ಆರತಕ್ಷತೆಗೆ ತಮ್ಮನ್ನು ಆತ್ಮೀಯವಾಗಿ ಆಹ್ವಾನಿಸುತ್ತೇವೆ",groom:"ಸಾಖಿಬ್ ಮೊಹಮ್ಮದ್",with:"ಮತ್ತು",bride:"ಡಾ. ಮಿಸ್ಬಾ ಸಹರ್",ish:"ಇನ್ ಷಾ ಅಲ್ಲಾಹ್,",date:"ಬುಧವಾರ, 23 ಡಿಸೆಂಬರ್ 2026",cdTitle:"ವಲೀಮಾಕ್ಕೆ ಉಳಿದ ಸಮಯ",u1:"ದಿನ",u2:"ಗಂಟೆ",u3:"ನಿಮಿಷ",u4:"ಸೆಕೆಂಡ್",evTitle:"ವಲೀಮಾ ಆರತಕ್ಷತೆ",lDate:"ದಿನಾಂಕ",lTime:"ಭೋಜನ",time:"ಸಂಜೆ 7:00 ರಿಂದ",lPlace:"ಸ್ಥಳ",venue:"ದಿ ಗೋಲ್ಡನ್ ಪ್ಯಾಲೇಸ್",addr:"NH-75, ಬೆಂಗಳೂರು–ಚೆನ್ನೈ ಹೆದ್ದಾರಿ, ಕೊಂಡರಾಜನಹಳ್ಳಿ, ಕೋಲಾರ – 563101",dir:"ದಾರಿ ತೋರಿಸಿ",open:"ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ",stTitle:"ನಮ್ಮ ಕಥೆ",story:"ಎರಡು ಕುಟುಂಬಗಳು, ಒಂದೇ ಪ್ರಾರ್ಥನೆ: ಅಲ್ಲಾಹನು ಈ ಸಂಬಂಧವನ್ನು ಒಳಿತು ಮತ್ತು ಬರಕತ್ತಿನಿಂದ ತುಂಬಲಿ. ನಿಮ್ಮ ದುಆ ಮತ್ತು ಉಪಸ್ಥಿತಿ ನಮಗೆ ಅತ್ಯಮೂಲ್ಯ.",fmTitle:"ನಮ್ಮ ಕುಟುಂಬಗಳು",gSide:"ವರನ ಕುಟುಂಬ",bSide:"ವಧುವಿನ ಕುಟುಂಬ",scTitle:"ಕಾರ್ಯಕ್ರಮ ವೇಳಾಪಟ್ಟಿ",s1t:"ನಿಕಾಹ್",s1d:"ಸೋಮವಾರ, 21 ಡಿಸೆಂಬರ್ · ಮಧ್ಯಾಹ್ನ 12:15",s1p:"ಮಸ್ಜಿದ್-ಎ-ಉಮರ್ ಫಾರೂಕ್, ಕೋಲಾರ",s2t:"ವಲೀಮಾ ಆರತಕ್ಷತೆ",s2d:"ಬುಧವಾರ, 23 ಡಿಸೆಂಬರ್ · ಸಂಜೆ 7:00 ರಿಂದ",s2p:"ದಿ ಗೋಲ್ಡನ್ ಪ್ಯಾಲೇಸ್, ಕೋಲಾರ",ctTitle:"ಸಂಪರ್ಕಿಸಿ",c1:"ವರನ ಸಂಪರ್ಕ ವಿವರಗಳು",c2:"ವಧುವಿನ ಸಂಪರ್ಕ ವಿವರಗಳು",fromL:"ಶುಭಾಶಯಗಳೊಂದಿಗೆ",fromR:"ಬಂಧುಗಳು ಮತ್ತು ಸ್ನೇಹಿತರು"}
 };
 var B={en:[["بَارَكَ اللّٰهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ","May Allah bless you both and unite you in goodness."],["مَا شَاءَ اللّٰه","Mashallah: what Allah wills."],["اَلْحَمْدُ لِلّٰه","All praise is for Allah."],["جَزَاكَ اللّٰهُ خَيْرًا","May Allah reward you with goodness."]],
 ur:[["بَارَكَ اللّٰهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ","اللہ آپ دونوں کو برکت دے اور خیر میں جمع رکھے۔"],["مَا شَاءَ اللّٰه","ما شاء اللہ: جو اللہ چاہے۔"],["اَلْحَمْدُ لِلّٰه","تمام تعریفیں اللہ کے لیے ہیں۔"],["جَزَاكَ اللّٰهُ خَيْرًا","اللہ آپ کو جزائے خیر دے۔"]],
@@ -327,10 +336,9 @@ function setLang(l){L=l;var t=T[l];
  document.documentElement.lang=l;document.documentElement.dir=l==="ur"?"rtl":"ltr";
  document.body.classList.remove("ur","kn");if(l!=="en")document.body.classList.add(l);
  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
- try{localStorage.setItem("lang",l)}catch(e){}showB();fillS();renderCal()}
+ showB();fillS();renderCal()}
 document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
-var sv="en";try{sv=localStorage.getItem("lang")||"en"}catch(e){}
-setLang(T[sv]?sv:"en");
+setLang("en");
 document.getElementById("bless").onclick=function(){bi++;showB()};setInterval(function(){bi++;showB()},9000);
 
 /* petals */
@@ -380,8 +388,11 @@ document.getElementById("mus").onclick=function(e){e.stopPropagation();mOn=!mOn;
  if(FA){if(mOn){var pr=FA.play();if(pr&&pr.catch)pr.catch(function(){})}else{FA.pause()}return}
  if(!AC)return;if(mOn){AC.resume();mvol(.6,1)}else{mvol(0,.5);setTimeout(function(){if(!mOn)AC.suspend()},700)}};
 document.addEventListener("visibilitychange",function(){if(FA){if(document.hidden)FA.pause();else if(mOn){var pr=FA.play();if(pr&&pr.catch)pr.catch(function(){})}return}if(!AC)return;if(document.hidden)AC.suspend();else if(mOn)AC.resume()});
-var gate=document.getElementById("gate");
+var gate=document.getElementById("gate"),swipeHint=document.getElementById("swipeHint");
+function hideSwipe(){if(swipeHint)swipeHint.classList.add("hide")}
+window.addEventListener("scroll",hideSwipe,{passive:true,once:true});
 document.getElementById("go").onclick=function(e){e.stopPropagation();
+ hideSwipe();
  try{startMusic()}catch(err){}gate.classList.add("open");document.body.classList.remove("locked");
  burst(innerWidth/2,innerHeight*.6,25);
  setTimeout(function(){document.body.classList.add("in")},1400);
