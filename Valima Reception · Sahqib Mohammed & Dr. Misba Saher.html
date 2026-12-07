@@ -345,9 +345,8 @@ for(var q=0;q<18;q++){var t=document.createElement("i");t.textContent="✦";t.st
 document.body.appendChild(tw);
 /* curtains */
 /* music: plays nasheed.mp3 if it sits next to this page; otherwise a cheerful instrumental made live with Web Audio */
-var AC=null,bus=null,MV=null,FA=null,hasF=false,mOn=true,nT=0,stp=0,sI=3,NB=null,SCL=[0,2,4,7,9,12,14,16,19],PAT=[1,2,0,2,1,0,2,0],BT=.3,
+var AC=null,bus=null,MV=null,FA=null,started=false,mOn=true,nT=0,stp=0,sI=3,NB=null,SCL=[0,2,4,7,9,12,14,16,19],PAT=[1,2,0,2,1,0,2,0],BT=.3,
  CHD=[[146.83,185,220],[110,138.59,164.81],[123.47,146.83,185],[98,123.47,146.83]],MEL=[1,0,1,1,1,0,1,1];
-try{fetch("nasheed.mp3",{method:"HEAD"}).then(function(r){hasF=r.ok&&(r.headers.get("content-type")||"").indexOf("audio")===0}).catch(function(){})}catch(e){}
 function mvol(v,d){var t=AC.currentTime;MV.gain.cancelScheduledValues(t);MV.gain.setValueAtTime(MV.gain.value,t);MV.gain.linearRampToValueAtTime(v,t+d)}
 function pluck(f,t,v){var o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),g2=AC.createGain();o.type="triangle";o2.type="sine";o.frequency.value=f;o2.frequency.value=f*2.003;g2.gain.value=.3;
  o2.connect(g2);g2.connect(g);o.connect(g);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.75);g.connect(bus);o.start(t);o2.start(t);o.stop(t+.8);o2.stop(t+.8)}
@@ -365,11 +364,11 @@ function synth(){try{AC=new(window.AudioContext||window.webkitAudioContext)()}ca
  bus=AC.createGain();bus.connect(cvl);bus.connect(dry);dry.connect(MV);
  NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);var nd=NB.getChannelData(0);for(var j=0;j<nd.length;j++)nd[j]=Math.random()*2-1;
  nT=AC.currentTime+.3;sched();setInterval(sched,1000);mvol(.6,3);document.getElementById("mus").classList.add("show")}
-function startMusic(){if(hasF){FA=new Audio("nasheed.mp3");FA.loop=true;FA.volume=.85;FA.onerror=function(){FA=null;synth()};var pr=FA.play();if(pr&&pr.catch)pr.catch(function(){});document.getElementById("mus").classList.add("show");return}synth()}
+function startMusic(){if(started)return;started=true;FA=new Audio("nasheed.mp3");FA.loop=true;FA.preload="auto";FA.volume=.85;FA.onerror=function(){if(FA){try{FA.pause()}catch(e){}FA=null}started=false;synth()};var pr=FA.play();if(pr&&pr.catch)pr.catch(function(){});document.getElementById("mus").classList.add("show")}
 document.getElementById("mus").onclick=function(e){e.stopPropagation();mOn=!mOn;this.classList.toggle("off",!mOn);
- if(FA){if(mOn)FA.play();else FA.pause();return}
+ if(FA){if(mOn){var pr=FA.play();if(pr&&pr.catch)pr.catch(function(){})}else{FA.pause()}return}
  if(!AC)return;if(mOn){AC.resume();mvol(.6,1)}else{mvol(0,.5);setTimeout(function(){if(!mOn)AC.suspend()},700)}};
-document.addEventListener("visibilitychange",function(){if(FA){if(document.hidden)FA.pause();else if(mOn)FA.play();return}if(!AC)return;if(document.hidden)AC.suspend();else if(mOn)AC.resume()});
+document.addEventListener("visibilitychange",function(){if(FA){if(document.hidden)FA.pause();else if(mOn){var pr=FA.play();if(pr&&pr.catch)pr.catch(function(){})}return}if(!AC)return;if(document.hidden)AC.suspend();else if(mOn)AC.resume()});
 var gate=document.getElementById("gate");
 document.getElementById("go").onclick=function(e){e.stopPropagation();
  try{startMusic()}catch(err){}gate.classList.add("open");document.body.classList.remove("locked");
